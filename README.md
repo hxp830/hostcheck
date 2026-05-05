@@ -12,16 +12,8 @@ curl -f -s -S -L https://raw.githubusercontent.com/hxp830/hostcheck/main/install
 
 ## Bluetooth Setup
 
-Run the following commands to install and start Bluetooth support:
+Download and run the Bluetooth setup script:
 
 ```bash
-apt-get update && \
-apt-get install -y bluez bluez-tools bluetooth firmware-bluetooth linux-firmware && \
-modprobe btusb && \
-modprobe bluetooth && \
-systemctl enable bluetooth && \
-systemctl restart bluetooth && \
-sleep 2 && \
-hciconfig hci0 up && \
-systemctl status bluetooth
+curl -f -s -S -L https://raw.githubusercontent.com/hxp830/hostcheck/main/Bluetooth_Setup.sh -o /tmp/Bluetooth_Setup.sh && sudo bash /tmp/Bluetooth_Setup.sh
 ```
